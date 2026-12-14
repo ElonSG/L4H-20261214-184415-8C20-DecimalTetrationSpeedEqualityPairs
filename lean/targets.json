@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-184415-8C20-DecimalTetrationSpeedEqualityPairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1d38015e9adadc2ac6706076de947fc6bddbdc7b2ed7a4430ad9c0dd2e577c0d",
+      "source": {
+        "revision": "0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586",
+        "path": "README.md",
+        "sha256": "5069db57def974bf124658b057ec5b485a3767b9ad61203e5a76142ebfcd744b",
+        "authors": [
+          "Marco Ripà",
+          "Gabriele Di Pietro"
+        ],
+        "locator": "Section 3, Conclusion, p. 487, paragraph asking for a comprehensive description of the equality pairs",
+        "prior_credit": "Marco Ripà and Gabriele Di Pietro asked for the classification in their 2026 journal article. Their equation (2.2) supplies the exact speed of each admissible base and gives the valuation formulas from which the residue classes in this target are derived."
+      },
+      "reading": {
+        "en": {
+          "statement": "Classify the ordered pairs $(q,m)$ for which the eventual constant decimal congruence speed of $qm$ equals the smaller of those of $q$ and $m$.\n\nFor each $x>1$ with $10\\nmid x$, set $T_0(x)=1$ and $T_{h+1}(x)=x^{T_h(x)}$ for $h\\ge0$. Let $s_h(x)$ be the largest nonnegative integer $n$ with $T_{h+1}(x)\\equiv T_h(x)\\pmod{10^n}$. For $b\\ge1$, the speed at height $b$ is $v_b(x)=s_b(x)-s_{b-1}(x)$. Write $V(x)$ for the value of this speed on a constant tail starting at a positive height.\n\nFor a positive integer $k$ and a nonnegative integer $x$, let $C_k(x)$ denote the conjunction of the following conditions.\n\n$$\n\\begin{aligned}\n&2\\mid x\\quad\\text{or}\\quad x\\equiv1\\pmod{2^k}\\quad\\text{or}\\quad x\\equiv-1\\pmod{2^k},\\\\\n&5\\mid x\\quad\\text{or}\\quad x^4\\equiv1\\pmod{5^k}.\n\\end{aligned}\n$$\n\nShow that $q,m,qm$ each have a unique eventual constant speed. For each positive integer $k$, put $N_k=10^{k+1}$ and take the least nonnegative residues $i=q\\bmod N_k$ and $j=m\\bmod N_k$. Prove that the equality $V(qm)=\\min\\{V(q),V(m)\\}=k$ holds exactly for the pairs whose residues satisfy\n\n$$\nC_k(i)\\land C_k(j)\\land \\neg C_{k+1}(ij).\n$$\n\nShow that these families exhaust the equality cases.",
+          "title": "Equality in the decimal congruence speed bound for two factors",
+          "value": "For each possible equality speed, the classification specifies precisely which pairs of residue classes give equality, including bases sharing prime factors with ten."
+        },
+        "zh": {
+          "statement": "完整分类满足下述取等条件的有序对 $(q,m)$。乘积 $qm$ 的十进制最终恒定同余速度等于 $q$ 与 $m$ 速度中的较小值。\n\n对 $x>1$ 且 $10\\nmid x$，设 $T_0(x)=1$，并对 $h\\ge0$ 设 $T_{h+1}(x)=x^{T_h(x)}$。令 $s_h(x)$ 为满足 $T_{h+1}(x)\\equiv T_h(x)\\pmod{10^n}$ 的最大非负整数 $n$。对 $b\\ge1$，高度 $b$ 的速度为 $v_b(x)=s_b(x)-s_{b-1}(x)$。用 $V(x)$ 记从某个正高度起这段恒定尾部的速度值。\n\n对正整数 $k$ 和非负整数 $x$，以 $C_k(x)$ 表示以下两行同时成立。\n\n$$\n\\begin{aligned}\n&2\\mid x\\quad\\text{或}\\quad x\\equiv1\\pmod{2^k}\\quad\\text{或}\\quad x\\equiv-1\\pmod{2^k},\\\\\n&5\\mid x\\quad\\text{或}\\quad x^4\\equiv1\\pmod{5^k}.\n\\end{aligned}\n$$\n\n证明 $q,m,qm$ 各有唯一的最终恒定同余速度。对每个正整数 $k$，令 $N_k=10^{k+1}$，并取最小非负剩余 $i=q\\bmod N_k$、$j=m\\bmod N_k$。证明 $V(qm)=\\min\\{V(q),V(m)\\}=k$ 当且仅当这对剩余满足\n\n$$\nC_k(i)\\land C_k(j)\\land \\neg C_{k+1}(ij).\n$$\n\n证明上述各层涵盖全部取等情形。",
+          "title": "十进制两因子同余速度下界的取等分类",
+          "value": "分类对每个可能的取等速度给出全部剩余类对，也涵盖底数与十共享素因子的情形。"
+        }
+      }
+    }
+  }
 }
