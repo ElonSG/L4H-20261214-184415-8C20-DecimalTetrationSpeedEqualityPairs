@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1d38015e9adadc2ac6706076de947fc6bddbdc7b2ed7a4430ad9c0dd2e577c0d",
-      "source": {
-        "revision": "0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586",
-        "path": "README.md",
-        "sha256": "5069db57def974bf124658b057ec5b485a3767b9ad61203e5a76142ebfcd744b",
-        "authors": [
-          "Marco Ripà",
-          "Gabriele Di Pietro"
-        ],
-        "locator": "Section 3, Conclusion, p. 487, paragraph asking for a comprehensive description of the equality pairs",
-        "prior_credit": "Marco Ripà and Gabriele Di Pietro asked for the classification in their 2026 journal article. Their equation (2.2) supplies the exact speed of each admissible base and gives the valuation formulas from which the residue classes in this target are derived."
-      },
       "reading": {
         "en": {
           "statement": "Classify the ordered pairs $(q,m)$ for which the eventual constant decimal congruence speed of $qm$ equals the smaller of those of $q$ and $m$.\n\nFor each $x>1$ with $10\\nmid x$, set $T_0(x)=1$ and $T_{h+1}(x)=x^{T_h(x)}$ for $h\\ge0$. Let $s_h(x)$ be the largest nonnegative integer $n$ with $T_{h+1}(x)\\equiv T_h(x)\\pmod{10^n}$. For $b\\ge1$, the speed at height $b$ is $v_b(x)=s_b(x)-s_{b-1}(x)$. Write $V(x)$ for the value of this speed on a constant tail starting at a positive height.\n\nFor a positive integer $k$ and a nonnegative integer $x$, let $C_k(x)$ denote the conjunction of the following conditions.\n\n$$\n\\begin{aligned}\n&2\\mid x\\quad\\text{or}\\quad x\\equiv1\\pmod{2^k}\\quad\\text{or}\\quad x\\equiv-1\\pmod{2^k},\\\\\n&5\\mid x\\quad\\text{or}\\quad x^4\\equiv1\\pmod{5^k}.\n\\end{aligned}\n$$\n\nShow that $q,m,qm$ each have a unique eventual constant speed. For each positive integer $k$, put $N_k=10^{k+1}$ and take the least nonnegative residues $i=q\\bmod N_k$ and $j=m\\bmod N_k$. Prove that the equality $V(qm)=\\min\\{V(q),V(m)\\}=k$ holds exactly for the pairs whose residues satisfy\n\n$$\nC_k(i)\\land C_k(j)\\land \\neg C_{k+1}(ij).\n$$\n\nShow that these families exhaust the equality cases.",
@@ -36,7 +23,44 @@
           "title": "十进制两因子同余速度下界的取等分类",
           "value": "分类对每个可能的取等速度给出全部剩余类对，也涵盖底数与十共享素因子的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "正高度从 b=1 起，前一塔高为零。模 10^0 的同余恒成立，随后一阶失败仍能刻画最大指数为零。原题排除因子为 1 及乘积被 10 整除的情况。k=0 时等价的两侧均为假。若某剩余等于 1，仍可代表许多大于 1 的底数。",
+        "correspondence": {
+          "conclusion": "q、m、qm 各有唯一的最终恒定速度。给定正整数 k，以 10^(k+1) 取标准剩余 i,j，三项中的乘积速度等于两因子速度的较小值且共同值为 k，当且仅当 C_k(i)、C_k(j) 同时成立而 C_(k+1)(ij) 失败。共同速度的唯一性与正性给出分层的互斥与完备。",
+          "correspondence": "式 (2.2) 对每个合规底数给出 V(x)≥k 当且仅当 C_k(x)。C_k 与 C_(k+1) 各自对乘法封闭，并在模 10^(k+1) 同余下不变。两因子通过 k 层蕴含乘积通过 k 层。乘积未通过 k+1 层又蕴含至少一个因子未通过 k+1 层。因此乘积和两因子速度的最小值均为 k。反向直接用阈值等价与模不变性。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4",
+          "definitions": "原刊第 478 页约定高度零的塔为 1。第 479 页定义 2.1 比较三个相邻高度 b−1、b、b+1，定义 2.2 取从最早正高度起的尾部常值。冻结 Target 用 hyperoperation 4、两次相邻指数的精确同余、任意正起点的恒定尾部表达同一个速度。C_k 是由第 480 页式 (2.2) 整理出的两个局部阈值。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=2 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4",
+          "hypotheses": "对任意自然数 q,m，要求 q,m>1 且 10∤qm。于是 q、m、qm 都落在定义 2.1 和 2.2 的共同定义域。每个正 k 对应一个有限模数。冻结 Target 全称量化 k∈ℕ，由剩余谓词中的 1≤k 和全部合规速度的正性处理 k=0。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=6 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=12",
+          "reviewer": "site-review-PtfkePrOljbMgVenafdko1QbZcDqdiMCv32oT9oLWOE",
+          "scope": "审查坐标为修订 1、提交 0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586。逐字引文取自冻结英文 README 题目区及冻结 Target。原刊、后续预印本和 Trureturing 固定实现均按指定快照核对。结论依据冻结文本的静态核对与数学推导。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11 https://arxiv.org/pdf/2611.10018v1#page=8 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L655-L694",
+          "source_statement": "Marco Ripà 与 Gabriele Di Pietro 的原刊 A compact notation for peculiar properties characterizing integer tetration，NNTDM 32(3)，477–496（2026），DOI 10.7546/nntdm.2026.32.3.477-496。第 487 页第 3 节结语先提出刻画集合 M，再以有序对 (q,a/q) 说明问题。冻结 README 第 5 至 24 行给出分类的明确命题。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11"
+        },
+        "dependencies": "Target 导入 Mathlib，用四阶 hyperoperation、Nat.ModEq、自然数整除、取模与 min 描述原问。数学推导使用单底数定速公式、模乘及唯一最大同余指数。固定 Trureturing result 提供合数平方自由进制下的定速存在和互异素因子最小速度下界。该实现的局部最小增量联系写在私有引理 squarefree_constantSpeed。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L655-L694",
+        "domains": "q,m 是两个可独立选取的有序自然数，允许相等。条件 10∤qm 允许偶因子或五的倍数，只要求乘积至少缺少 2 和 5 中的一个素因子。底数 x 的定速关系在 q、m、qm 上读取。阈值 C_k 可直接用于任意自然数，包括标准剩余及其普通乘积。",
+        "evidence": {
+          "audit_sha256": "c963e4cc7e8cee115dbe08cc9a46660405270f8e8e9aa8ea39e736f2bfd5b1cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3bc52ce0edf032b9f7f626ddd8f1e7497179b0adba4cf1bf88f66c459f3b4e54"
+        },
+        "nonvacuity": "原刊的 (624,22943) 给出速度 (4,5,4)。从式 (2.2) 还得 (2,2) 在第 1 层取等，(5,5) 的速度为 (2,2,3)。任取 k≥1，q=1+5^k 是未被 5 整除的偶数，m=1+10^(k+1) 模 10^(k+1) 同余于 1，q 和 qm 的 5 进局部速度恰为 k，m 的速度至少为 k+1，故每个正层都有合规实例。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11",
+        "preparer": "site-publication-0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586",
+        "reviewer": "site-review-PtfkePrOljbMgVenafdko1QbZcDqdiMCv32oT9oLWOE",
+        "source_sha256": "5069db57def974bf124658b057ec5b485a3767b9ad61203e5a76142ebfcd744b",
+        "target_digest": "1d38015e9adadc2ac6706076de947fc6bddbdc7b2ed7a4430ad9c0dd2e577c0d"
+      },
+      "source": {
+        "authors": [
+          "Marco Ripà",
+          "Gabriele Di Pietro"
+        ],
+        "locator": "Section 3, Conclusion, p. 487, paragraph asking for a comprehensive description of the equality pairs",
+        "path": "README.md",
+        "prior_credit": "Marco Ripà and Gabriele Di Pietro asked for the classification in their 2026 journal article. Their equation (2.2) supplies the exact speed of each admissible base and gives the valuation formulas from which the residue classes in this target are derived.",
+        "revision": "0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586",
+        "sha256": "5069db57def974bf124658b057ec5b485a3767b9ad61203e5a76142ebfcd744b"
+      },
+      "state": "ready",
+      "target_digest": "1d38015e9adadc2ac6706076de947fc6bddbdc7b2ed7a4430ad9c0dd2e577c0d"
     }
   }
 }

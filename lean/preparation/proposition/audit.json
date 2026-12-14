@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许任一因子偶数、被 5 整除或两因子相同。若一因子为偶数且另一因子为 5 的倍数，乘积被 10 整除，原题前提排除该对。",
+      "clause": "admissible-pairs",
+      "conclusion": "三个底数同时满足定义 2.1、2.2 的适用条件，定理的前提覆盖全部非平凡十进制配对。",
+      "definitions": "论文的第二因子 a/q 在 a=qm 时就是 m。因子正且各大于 1，所以把这些整数写成自然数保持原域。",
+      "dependencies": "使用自然数乘法、大于关系及 10 的整除。",
+      "hypotheses": "若 10 整除任一因子，10 就整除乘积。由 10∤qm 得 10∤q 和 10∤m，且 qm>1。",
+      "nonvacuity": "例如 (2,2) 与 (5,5) 分别覆盖含因子 2 和含因子 5 的情形。",
+      "quantifiers": "全称量化 q,m∈ℕ，随后依次要求 1<q、1<m、10∤qm。q 与 m 的位置由有序对保留。",
+      "scope_and_credit": "README 第 32 行与 Target 第 35 行逐字命中。域由论文第 487 页结语、定理 2.1 和附录 A 共同确定。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=6 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b=1 时前两项是 T_0 和 T_1。n=0 时模 1 的同余可用，模 10 的失败仍须检验。",
+      "clause": "speed-at-height",
+      "conclusion": "由两个唯一的最大指数得 v=s_b−s_(b−1)，与定义 2.1 的高度和同余完全对应。",
+      "definitions": "hyperoperation 4 a 0=1，后继高度等于以 a 为底、前一塔为指数的幂。令 D_h=T_(h+1)−T_h。a>1 时塔严格递增，s_h 是满足 10^n∣D_h 的最大 n。两次正反同余使 n=s_(b−1) 和 n+v=s_b。",
+      "dependencies": "使用 Mathlib 的 hyperoperation、Nat.ModEq 及自然数幂。固定实现的第 581 至 630 行静态展示递推与精确同余换算。",
+      "hypotheses": "10^n 整除 D_h 且 10^(n+1) 不整除即可确定最大指数。D_0=a−1 整除 D_1。由 D_(h+1)=T_(h+1)(a^D_h−1) 与相邻塔的整除性，从 D_(h−1)∣D_h 可推出 D_h∣D_(h+1)。因此自然数速度差没有截断歧义。",
+      "nonvacuity": "a=2 时高度 0 至 3 的塔为 1、2、4、16，相邻差为 1、2、12，前三个 s_h 为零，因此 b=1 时的速度零是合法读数。",
+      "quantifiers": "Lean 对 a,b,v 给出谓词，要求 b≥1，存在自然数 n。两组精确同余分别用于高度 b−1、b 和 b、b+1。",
+      "scope_and_credit": "README 第 7 行前段和 Target 第 4 至 9 行逐字命中。高度约定及定义 2.1 归于 Ripà 与 Di Pietro。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=2 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L581-L630",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许最早稳定高度为 1，也允许见证 B 晚于最早稳定高度。",
+      "clause": "constant-tail",
+      "conclusion": "两尾部重合处的唯一速度使 v=v′。因此谓词读出的值等于定义 2.2 在最早稳定高度取出的值。",
+      "definitions": "定义 2.2 取首个稳定高度。给定任意这样的 B，所有正起点中的满足者是非空自然数集合，故有最小值，且其尾部与 B 的尾部相交。",
+      "dependencies": "依赖 DecimalSpeedAt、自然数序的最小元以及正起点尾部的交集。",
+      "hypotheses": "定义 2.1 每个高度的速度唯一。若 B 和 B′ 各自给出恒定尾部，取 b=max(B,B′) 即同时使用两次谓词。",
+      "nonvacuity": "例如原刊 V(624)=4，即有正起点使所有后续高度的速度均为 4。",
+      "quantifiers": "存在自然数起点 B≥1，且所有自然数 b≥B 的 DecimalSpeedAt 都取同一 v。",
+      "scope_and_credit": "README 第 7 行末句和 Target 第 12 至 13 行逐字命中。与原刊定义 2.2 对照，实施件给出静态的尾部换算。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L632-L652",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时两个符号类在模 2 下相同。x=0 或 x=1 仍能作为阈值函数的输入，单底数速度等价使用 x>1 且 10∤x。",
+      "clause": "local-thresholds",
+      "conclusion": "式 (2.2) 的局部最小值至少为 k 当且仅当两行测试均通过。每行对乘法封闭，整除分支在乘积中保持，两个符号剩余类之积仍是符号类，两个四次幂均同余于 1 时乘积的四次幂也同余于 1。",
+      "definitions": "第一行是 2∣x 或 x 模 2^k 属于 ±1。负一类在自然数写成 2^k∣x+1，等价于 x≡−1。第二行是 5∣x 或 x⁴≡1 模 5^k。",
+      "dependencies": "使用式 (2.2)、整除与 Nat.ModEq，以及 (x−1)(x+1)(x²+1)=x⁴−1。",
+      "hypotheses": "当 x 合规时，偶数跳过 2 进项，奇数在 x−1、x+1 中选唯一可被 4 整除的一项，这是两项较大的 2 进赋值。若 5∤x，则 x⁴−1 的三个因子 x−1、x+1、x²+1 中恰一项含因子 5。",
+      "nonvacuity": "x=2 的速度为 ν₅(15)=1，故通过 C_1 而未通过 C_2。x=5 的速度为 ν₂(4)=2，故通过 C_2 而未通过 C_3。",
+      "quantifiers": "对正整数 k 和自然数 x 解释 C_k(x)。Lean 辅助谓词对所有自然数 k,x 定义，主结论仅接受正指数层。",
+      "scope_and_credit": "README 第 9 至 16 行和 Target 第 16 至 18 行逐字命中。阈值是对原刊所列局部赋值公式的改写，原刊公式援引 Ripà 与 Onnis 的式 (3)。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=m 时两个等式分支可选同一底数。各底数的恒定尾部允许从不同高度起。",
+      "clause": "unique-speeds",
+      "conclusion": "最大指数及相交尾部的唯一性给出 ∃!。原刊约定的最早稳定高度取值与该唯一值相同。",
+      "definitions": "∃! 的唯一对象是速度 v。恒定尾部的起点由 DecimalConstantSpeed 内部独立见证。",
+      "dependencies": "依赖定义 2.2、式 (2.2) 以及上面的相交尾部论证。固定公开实现的存在部分也适用于进制 10。",
+      "hypotheses": "域前提传给三个底数。原刊定义 2.2 及式 (2.2) 给出定速存在。独立地，后续预印本的局部增量与定理 5.3 的证明表明，模 10 的最大同余指数是塔差的 2 进和 5 进赋值的最小值，因为 10^n=2^n·5^n。整除底数的素因子对应赋值增长快于线性，最终最小值由其余素因子的仿射函数决定。这些函数的最小斜率为正整数，故相邻最大指数之差最终恒定。",
+      "nonvacuity": "原刊 (624,22943) 的三个底数都有常值，即 4、5、4。",
+      "quantifiers": "对任意 x∈ℕ，以 x=q 或 x=m 或 x=qm 为条件，分别得到 ∃! v∈ℕ 使 DecimalConstantSpeed x v。",
+      "scope_and_credit": "README 第 18 行首句与 Target 第 36 行逐字命中。定速来自两作者原刊并由 Ripà 的后续局部公式佐证。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://arxiv.org/pdf/2611.10018v1#page=3 https://arxiv.org/pdf/2611.10018v1#page=8 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L655-L683",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时模数为 100。剩余为 1 时可以来自原因子远大于 1 的情形。测试 ij 时允许 ij 超过模数。",
+      "clause": "canonical-residues",
+      "conclusion": "标准剩余的界与同余不变性把任意合规因子交给有限的剩余类测试，ij 可直接代入多项式与整除条件。",
+      "definitions": "DecimalEqualityModulus k=10^(k+1) 为正，自然数取模给出 0≤i,j<10^(k+1)。i*j 用普通乘法。",
+      "dependencies": "依赖 Target 第 20 至 21 行的模数定义以及自然数取模、整除和乘法同余。",
+      "hypotheses": "模数可被 2、5、2^k、5^k、2^(k+1)、5^(k+1) 整除。由于 q≡i、m≡j，亦有 qm≡ij，所有相关测试的值都保持。",
+      "nonvacuity": "例如 (106,101) 在 k=1 的标准剩余对为 (6,1)，由式 (2.2) 得 V(106)=V(106·101)=1，V(101)=2。",
+      "quantifiers": "任意正整数 k 取一套模数，两个因子分别取标准剩余，在目标等价的右侧依原有次序传入。",
+      "scope_and_credit": "README 第 18 行第二句和 Target 第 38 行逐字命中。模数为冻结登记中导出分类的表示方式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "容许两因子同速，也容许一项速度更大。取等条件在交换 q、m 后保持，而有序对仍依序记录。",
+      "clause": "common-speed",
+      "conclusion": "两个因子都至少为 k 且至少一个等于 k，独立地要求乘积也恰为 k。这与结语所问的取等关系一致。",
+      "definitions": "在三项速度唯一的前提下，v=V(q)、w=V(m)。DecimalSpeedEquality 精确表达 V(qm)=min{V(q),V(m)}=k。",
+      "dependencies": "DecimalConstantSpeed 的唯一性以及自然数 min 的刻画。",
+      "hypotheses": "每个见证都要求对应底数的整个正高度尾部成立，故可用主结论的 ∃! 识别。",
+      "nonvacuity": "原刊例的 v=4、w=5、k=4 满足速度取等谓词。严格情形 (11,9) 的 v=w=1、乘积速度为 2，因此没有共同取等值。",
+      "quantifiers": "对固定 q,m,k，存在自然数 v,w 分别作为两因子常值，同时要求乘积的常值为 k 且 min v w=k。",
+      "scope_and_credit": "README 第 18 行的共同速度表达与 Target 第 29 至 31 行逐字命中，取等问法出自第 487 页。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 仍使用两层测试。两个因子的低层测试均成立而乘积恰好进入高一层时，该对由乘积的反测试排除。",
+      "clause": "residue-condition",
+      "conclusion": "两个界合并得 V(qm)=k，至少一个因子速度小于 k+1 故 min{V(q),V(m)}=k。反向由两因子速度至少为 k 和乘积速度为 k 得到合取。标准剩余恒满足上界。",
+      "definitions": "由第 k 层阈值等价，两因子速度均至少为 k。乘积采用普通 i*j，模数整除关系允许用它读 qm 的第 k+1 层测试。",
+      "dependencies": "依赖两层阈值等价、乘法封闭性、模不变性与自然数的离散次序。",
+      "hypotheses": "第 k 层封闭性使乘积速度也至少为 k。第 k+1 层的失败使乘积速度低于 k+1。若两个因子速度都至少为 k+1，第 k+1 层封闭性会使乘积通过该层。",
+      "nonvacuity": "原刊实例在 k=4 时通过。严格例 (5,5) 在 k=2 时两因子通过 C_2，但 C_3(25) 成立，故不满足此层。",
+      "quantifiers": "对给定 k,i,j，谓词合取 k≥1、两个标准剩余的上界、两项第 k 层测试以及对乘积的第 k+1 层反测试。",
+      "scope_and_credit": "README 第 20 至 22 行和 Target 第 24 至 26 行逐字命中。该条件是用原刊式 (2.2) 重组取等关系得到的。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个 k 的标准剩余对只有有限种。因子互换可给出另一有序对，所在速度层相同。",
+      "clause": "exhaustiveness",
+      "conclusion": "任一取等对落在其共同速度所在层。每个符合某层的合规有序对取等。k=0 时速度的正性使左侧为假，右侧由显式下界为假。",
+      "definitions": "README 的 families 是由 k≥1 标号的有序剩余类族。Target 的全称等价统一陈述这些族与原始速度条件的匹配。",
+      "dependencies": "依赖定速的正性、∃! 的唯一性及逐层双向等价。",
+      "hypotheses": "式 (2.2) 在合规域的每个有效局部项都至少为 1，且至少保留一项，故共同速度为正。三项定速关系的唯一值也保证不同 k 无法同时成立。",
+      "nonvacuity": "对任意 k≥1，取 q=1+5^k、m=1+10^(k+1)。q 为偶数，q⁴−1 模 5^(k+1) 同余于 4·5^k，且 qm≡q 模 10^(k+1)，故两者速度均为 k。m 通过第 k+1 层，取等对恰落在第 k 层。",
+      "quantifiers": "主目标给出每个自然数 k 的双向等价。对任一合规且取等的有序对，可令 k 为它的唯一共同速度。",
+      "scope_and_credit": "README 第 24 行和 Target 第 37 至 38 行逐字命中。冻结目标的全称等价完成原刊提出的综合刻画。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3bc52ce0edf032b9f7f626ddd8f1e7497179b0adba4cf1bf88f66c459f3b4e54",
+  "repository": "lean4human/L4H-20261214-184415-8C20-DecimalTetrationSpeedEqualityPairs",
+  "reviewer_operation": "site-review-PtfkePrOljbMgVenafdko1QbZcDqdiMCv32oT9oLWOE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结管理回执与审查坐标一致，修订为 1，提交为 0ce3a14951ccc2100c2b0a5a8c76fa9dc9b22586。冻结 Target 的 SHA-256 为 1d38015e9adadc2ac6706076de947fc6bddbdc7b2ed7a4430ad9c0dd2e577c0d。其字节与登记中解码后的 Lean 文本、修订发布请求中的 Lean 文本相同。原发布请求中的 Lean 文本与随附 Target 相同，它们和冻结 Target 的差异限于第 11 行注释的 constant 改为 fixed。冻结 README 第 1、5 至 24、28、32 行的标题、英文陈述、来源、假设均与登记原稿逐字相同。登记双语正文和原稿一致，登记还加入学科字段。固定 inputs.json 列出的两份 PDF 和四件 Trureturing 快照的 SHA-256 全部匹配，dossier.md 的 Git blob 也匹配 a3da5010dcc18768b23c49b99d0c4462a030ef9c。\n\n第 487 页结语中可逐字定位的问句片段为 “a comprehensive description of the set M of all nontrivial pairs of positive integers (both greater than 1) for which the minimum constant congruence speed equals that of their product.” 随后的 (q,a/q) 明确是两因子对，文中例 (624,22943) 的乘积为 14316432，速度为 (4,5,4)。第 482 页定理 2.1 与第 488 页附录 A 明列 10∤qm，且附录 A 把 q、m>1 用于非平凡情形。第 478 页的高度约定及第 479 页定义 2.1、2.2 给出冻结速度的精确含义。第 480 页式 (2.1) 将末位为零的正底数归于没有有限常值的情形。第 480 页式 (2.2) 覆盖合规定义域内全部单底数。原刊第 482 页及附录 A 证明下界，结语提出对取等对的综合刻画。冻结版所列剩余类条件是从这些单底数公式导出的答案规格。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=2 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=6 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=11 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=12\n\n单底数公式在奇数 x 处给出的 2 进项是 ν₂(x−1) 与 ν₂(x+1) 中较大的一项，因为其中恰有一个参数可被 4 整除。偶数 x 跳过此项。当 5∤x 时，(x−1)(x+1)(x²+1) 中恰有一项被 5 整除，分别对应 x 模 5 为 1、−1、±2，因而公式的 5 进项等于 ν₅(x⁴−1)。5∣x 时跳过 5 进项。速度是保留项的最小值，保留项至少一项且各为正数。因此对所有合规 x 及正 k，有 V(x)≥k ↔ C_k(x)。C_k 的两行均在乘法下封闭，且 k 层和 k+1 层都只用 10^(k+1) 的因数作模数。若两因子过第 k 层而乘积未过第 k+1 层，则乘积恰为 k，且两因子中至少一项恰为 k。反向由两因子速度至少为 k 及乘积速度恰为 k 得到三个测试。任一取等对由其唯一的正共同速度落入一层。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4\n\n原刊首页、登记作者和来源条目的 proposers 均为 Marco Ripà 与 Gabriele Di Pietro，年份为 2026。式 (2.2) 标明参照 Ripà 与 Luca Onnis 的文献 [10] 式 (3)。登记 priorCredit 将原问题和单底数公式的书面出处归给该原刊，并说明分类由公式导出。登记的第四条参考指向 Marco Ripà 的 arXiv:2611.10018v1。其引理 3.2 与定理 3.3 给出互素域的局部增量和最终斜率，定理 5.3 的证明说明与进制共享素因子的底数只由剩余的进制素因子决定最终斜率。固定 Trureturing 实现第 54 至 60、664 至 694 行为附录 B 式 (3.4) 的平方自由合数进制声明，最小值取自底数的互异素因子。它的公开结论提供单底数存在性与该下界，局部公式衔接在第 655 至 661 行的私有引理中。本次分类的资格判断依据指定原刊和快照，发表优先权在这些材料中未定。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=1 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=4 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=12 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://arxiv.org/pdf/2611.10018v1#page=3 https://arxiv.org/pdf/2611.10018v1#page=8 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L54-L60 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L655-L694\n\n证据结构与指定的 Ateş 问题 7.3 样例及其引用的 Daugherty 猜想 6.2 实际接受请求逐层比对。Daugherty 的 response.json 为 HTTP 200，after.json 的审查状态是 submitted，disclosure.json 的 outcome 为 accepted。将 Daugherty 请求去掉 agentDisclosure 后，按键排序并以紧凑 UTF-8 JSON 重算的 SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与披露回执的 requestDigest 一致。当前证据沿用相同字段、双语纯文字 reading、逐字证据对和 supported、matches 审计值。",
+  "source_digest": "5069db57def974bf124658b057ec5b485a3767b9ad61203e5a76142ebfcd744b",
+  "target_id": "proposition"
+}
